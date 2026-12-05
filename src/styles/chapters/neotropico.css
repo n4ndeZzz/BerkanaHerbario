@@ -1,0 +1,91 @@
+/* Capítulo III — Neotrópico (descenso) */
+.neotropico { padding: clamp(5rem, 10vh, 8rem) var(--gutter) 0; }
+
+.neotropico__rejilla {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+/* Mapa fijo mientras el texto desciende */
+.neotropico__mapa { margin: 0; }
+.neotropico__mapa-fijo {
+  position: sticky;
+  top: max(4.5rem, calc(50svh - 46vh));
+  height: min(88svh, 900px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+}
+.neotropico__mapa .lamina-svg { height: 100%; width: auto; max-width: 100%; overflow: visible; }
+.neotropico__mapa figcaption { max-width: 32rem; text-align: center; margin-top: 0.6rem; }
+
+.neotropico__cabeza { min-height: 52svh; display: grid; align-content: center; }
+.neotropico__rotulo { color: var(--ambar-profundo); margin-bottom: 1.4rem; }
+.neotropico__titulo { font-size: var(--t-h2); }
+
+.neotropico__bloque {
+  min-height: 78svh;
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+  max-width: 34rem;
+}
+.neotropico__bloque h3 { font-style: italic; font-weight: 400; }
+.neotropico__bloque p { font-size: var(--t-cuerpo); margin: 0; }
+.neotropico__num { font-size: 1.4rem; font-style: italic; color: var(--ambar-profundo); }
+
+.neotropico__cifras { margin: 1.6rem 0 0; display: grid; gap: 1.3rem; }
+.cifra { display: grid; grid-template-columns: minmax(7.5ch, auto) 1fr; align-items: baseline; gap: 1.2rem; border-top: 1px solid rgb(14 13 11 / 0.25); padding-top: 0.9rem; }
+.cifra__valor { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.8rem); line-height: 1; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+.cifra__pre { font-size: 0.55em; vertical-align: 0.3em; opacity: 0.7; }
+.cifra__texto { margin: 0; font-family: var(--f-rotulo); font-size: var(--t-micro); letter-spacing: 0.16em; text-transform: uppercase; }
+.neotropico__fuente { margin-top: 1rem; font-size: 0.85rem; }
+
+/* Umbral: el papel se oscurece hacia la selva y el bosque grabado asciende */
+.neotropico__umbral {
+  --oscuridad: 1;
+  position: relative;
+  margin: clamp(4rem, 10vh, 8rem) calc(-1 * var(--gutter)) 0;
+  min-height: 115svh;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding: 0 var(--gutter) clamp(3rem, 10vh, 6rem);
+  overflow: clip;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--selva) calc(var(--oscuridad) * 100%), transparent) 55%, var(--selva) 100%);
+  color: color-mix(in srgb, var(--latex) calc(var(--oscuridad) * 100%), var(--tinta));
+  text-align: center;
+}
+.neotropico__bosque {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: min(1200px, 140vw);
+  translate: -50% 0;
+  /* el grabado es tinta negra: sobre la selva se vuelve tinta clara */
+  filter: invert(calc(var(--oscuridad) * 0.88)) sepia(calc(var(--oscuridad) * 0.35));
+  opacity: 0.9;
+  pointer-events: none;
+}
+.neotropico__umbral-texto {
+  position: relative;
+  font-family: var(--f-titular);
+  font-style: italic;
+  font-size: var(--t-h3);
+  margin: 0 0 0.6rem;
+}
+.neotropico__umbral-pie { position: relative; color: inherit; opacity: 0.75; margin: 0; }
+
+@media (max-width: 860px) {
+  .neotropico__rejilla { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* en móvil el mapa va en el flujo, a todo el ancho, y se dibuja al pasar */
+  .neotropico__mapa { order: 1; }
+  .neotropico__mapa-fijo { position: static; height: auto; }
+  .neotropico__mapa .lamina-svg { width: 100%; height: auto; }
+  .neotropico__texto { order: 0; display: contents; }
+  .neotropico__cabeza { order: 0; min-height: 0; padding: 1rem 0 2rem; }
+  .neotropico__bloque { order: 2; min-height: 0; padding: 2.5rem 0; }
+}

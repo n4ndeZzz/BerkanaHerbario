@@ -1,0 +1,10 @@
+/* Tipografías de la etiqueta (carpeta «fuentex»): Blosta (display en mayúsculas y caligrafía)
+   y Aileron (textos). Autoalojadas; Aileron recortada al juego latino. */
+@font-face { font-family: 'Blosta'; src: url('../assets/fuentes/blosta-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Blosta Script'; src: url('../assets/fuentes/blosta-script.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Aileron'; src: url('../assets/fuentes/aileron-light.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Aileron'; src: url('../assets/fuentes/aileron-lightitalic.woff') format('woff'); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Aileron'; src: url('../assets/fuentes/aileron-regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Aileron'; src: url('../assets/fuentes/aileron-italic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Aileron'; src: url('../assets/fuentes/aileron-semibold.woff') format('woff'); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Aileron'; src: url('../assets/fuentes/aileron-semibolditalic.woff') format('woff'); font-weight: 500 600; font-style: italic; font-display: swap; }

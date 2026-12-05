@@ -1,0 +1,33 @@
+{
+  "name": "berkana-sitio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Sitio web de Berkana — Hidromiel del Neotrópico",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "map": "node scripts/build-map.mjs && node scripts/build-world.mjs",
+    "assets": "node scripts/extract-label.mjs && node scripts/optimize-images.mjs && node scripts/generate-textures.mjs",
+    "shots": "node scripts/screenshots.mjs",
+    "pw:install": "cross-env PLAYWRIGHT_BROWSERS_PATH=./.cache/ms-playwright playwright install chromium"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "cross-env": "^10.1.0",
+    "d3-geo": "^3.1.2",
+    "mupdf": "^1.28.6",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "world-atlas": "^2.0.2"
+  }
+}

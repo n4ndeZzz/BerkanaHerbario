@@ -1,0 +1,79 @@
+/* Capítulo VI — La botella (3D) sobre pergamino ámbar */
+.botella { padding: clamp(3rem, 8vh, 6rem) var(--gutter); min-height: 100svh; }
+.botella__rejilla {
+  display: grid;
+  grid-template-columns: minmax(16rem, 26rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.botella__texto { display: grid; gap: 1.1rem; align-content: center; }
+.botella__rotulo { color: var(--ambar-profundo); margin: 0; }
+.botella__titulo { font-size: var(--t-h2); line-height: 1; margin: 0; }
+.botella__entrada { font-family: var(--f-titular); font-style: italic; font-size: var(--t-lead); line-height: 1.25; margin: 0; max-width: 26ch; }
+.botella__ficha { display: grid; gap: 0; margin: 0.4rem 0 0; border-top: 1px solid rgb(14 13 11 / 0.3); }
+.botella__ficha div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px dotted rgb(14 13 11 / 0.35); }
+.botella__ficha dt { color: var(--tinta-suave); align-self: center; }
+.botella__ficha dd { margin: 0; font-family: var(--f-pie); font-size: 1.05rem; }
+.botella__vistas { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.botella__vista {
+  min-height: var(--toque);
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--f-rotulo);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-rotulo);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+.botella__vista:hover { background: var(--tinta); color: var(--marfil); }
+.botella__vista:focus-visible, .botella__lienzo:focus-visible { outline: none; box-shadow: var(--foco); }
+.botella__pista { margin: 0; max-width: 34ch; }
+
+.botella__escenario { position: relative; margin: 0; height: min(86svh, 900px); }
+.botella__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 1s var(--ease-papel); border-radius: 4px; }
+.botella__lienzo:active { cursor: grabbing; }
+.botella--lista .botella__lienzo { opacity: 1; }
+.botella__escenario figcaption { position: absolute; left: 0; right: 0; bottom: -1.8rem; text-align: center; }
+.botella__estado { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; font-style: italic; }
+
+/* Alternativa: la lámina grabada (sin WebGL); mientras carga, se ve tenue debajo */
+.botella__alternativa { position: absolute; inset: 4% 20%; display: grid; place-items: center; opacity: 0.25; pointer-events: none; transition: opacity 0.8s; }
+.botella__alternativa svg { width: 100%; height: 100%; }
+.botella--lista .botella__alternativa { opacity: 0; }
+.botella--sin-3d .botella__alternativa { opacity: 1; }
+.botella--sin-3d .botella__lienzo, .botella--sin-3d .botella__rotulos, .botella--sin-3d .botella__vistas, .botella--sin-3d .botella__pista { display: none; }
+.botella--sin-3d .botella__estado { top: auto; bottom: 2rem; }
+
+/* Rótulos de herbario anclados a puntos 3D */
+.botella__rotulos { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.botella__rotulo-3d { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.45s; will-change: transform; }
+.botella--lista .botella__rotulo-3d.es-visible { opacity: 1; }
+.botella__rotulo-3d::before { /* punto de tinta sobre la botella */
+  content: '';
+  position: absolute;
+  left: -3px; top: -3px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--tinta);
+  box-shadow: 0 0 0 2px var(--marfil);
+}
+.botella__hilo { position: absolute; left: 0; top: 0; width: 58px; height: 1px; background: var(--tinta); opacity: 0.7; }
+.botella__rotulo-3d .especimen { left: 56px; top: 0; translate: 0 -50%; min-width: 0; width: max-content; max-width: 13rem; }
+.botella__rotulo-3d--izq .botella__hilo { left: auto; right: 0; }
+.botella__rotulo-3d--izq .especimen { left: auto; right: 56px; }
+
+@media (max-width: 860px) {
+  .botella__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .botella__escenario { height: 72svh; }
+  .botella__rotulo-3d .especimen { left: 28px; max-width: 8.5rem; padding: 0.45rem 0.6rem 0.5rem 1.25rem; }
+  .botella__rotulo-3d .especimen__titulo { font-size: 0.95rem; }
+  .botella__rotulo-3d .especimen__detalle { font-size: 0.6rem; letter-spacing: 0.1em; }
+  .botella__hilo { width: 30px; }
+  .botella__rotulo-3d--izq .especimen { left: auto; right: 28px; }
+}

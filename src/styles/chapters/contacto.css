@@ -1,0 +1,139 @@
+/* Capítulo X — Dónde conseguirla: esquema del valle + ficha del distribuidor + nota a WhatsApp */
+.contacto { padding: clamp(4rem, 10vh, 7.5rem) var(--gutter) clamp(4rem, 9vh, 6.5rem); }
+.contacto__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.contacto__lamina { position: sticky; top: 12vh; margin: 0; }
+.contacto__esquema svg { display: block; width: 100%; max-height: 76svh; height: auto; overflow: visible; }
+.contacto__lamina figcaption { margin-top: 0.6rem; text-align: center; }
+
+.contacto__texto { display: grid; gap: 1.6rem; min-width: 0; }
+.contacto__rotulo { color: var(--ambar-profundo); margin: 0; }
+.contacto__titulo { font-size: var(--t-h2); line-height: 1; margin: 0; }
+.contacto__entrada { font-family: var(--f-titular); font-style: italic; font-size: var(--t-lead); line-height: 1.25; margin: 0; max-width: 30ch; }
+.contacto__etiqueta { color: var(--ambar-profundo); margin: 0; }
+
+/* Ficha del distribuidor: etiqueta de herbario pegada con cinta */
+.contacto__ficha {
+  position: relative;
+  justify-self: start;
+  width: min(100%, 30rem);
+  padding: 1.6rem 1.8rem 1.4rem;
+  background: var(--marfil);
+  rotate: -0.8deg;
+  box-shadow: inset 0 0 0 7px var(--marfil), inset 0 0 0 8px rgb(14 13 11 / 0.32), 0 10px 18px -12px rgb(40 26 10 / 0.55);
+}
+.contacto__nombre { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.2rem, 1.8rem + 1.2vw, 3rem); line-height: 1; letter-spacing: 0.03em; margin: 0.5rem 0 0.3rem; }
+.contacto__lema { font-family: var(--f-titular); font-style: italic; font-size: 1.15rem; margin: 0 0 0.8rem; }
+.contacto__direccion { font-family: var(--f-pie); font-style: normal; font-size: var(--t-pie); line-height: 1.4; color: var(--tinta-suave); padding-top: 0.7rem; border-top: 1px solid rgb(14 13 11 / 0.2); }
+.contacto__enlaces { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; list-style: none; margin: 0.8rem 0 0; padding: 0; }
+
+/* Enlaces subrayados a pluma */
+.contacto__enlaces a, .contacto__accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--toque);
+  color: var(--tinta);
+  font-family: var(--f-rotulo);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-rotulo);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: color-mix(in srgb, var(--tinta) 40%, transparent);
+  transition: color 0.3s, text-decoration-color 0.3s;
+}
+.contacto__enlaces a:hover, .contacto__accion:hover { color: var(--ambar-profundo); text-decoration-color: currentColor; }
+.contacto__enlaces a:focus-visible, .contacto__accion:focus-visible, .contacto__boton:focus-visible { outline: none; box-shadow: var(--foco); }
+.contacto__usuario { text-transform: none; letter-spacing: 0.02em; font-family: var(--f-pie); font-style: italic; font-size: 1rem; }
+.contacto__accion .icono { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+
+/* Pedidos directos: los números de la etiqueta */
+.contacto__directo { display: grid; gap: 0.4rem; }
+.contacto__nota { margin: 0; font-size: var(--t-cuerpo); }
+.contacto__telefonos { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; }
+.contacto__telefonos li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.3rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dotted rgb(14 13 11 / 0.35);
+}
+.contacto__principal { margin-left: 0.6rem; vertical-align: middle; font-size: var(--t-micro); color: var(--ambar-profundo); border: 1px solid currentColor; padding: 0.15rem 0.45rem 0.1rem; }
+.contacto__numero { font-family: var(--f-titular); font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem); font-variant-numeric: oldstyle-nums; margin-right: auto; }
+
+/* Nota a WhatsApp: renglones de cuaderno, sin cajas */
+.contacto__formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgb(14 13 11 / 0.25);
+}
+.contacto__form-titulo { grid-column: 1 / -1; margin: 0; font-family: var(--f-titular); font-style: italic; font-size: var(--t-h3); line-height: 1.1; }
+.contacto__formulario label { display: grid; gap: 0.2rem; }
+.contacto__formulario label .rotulo { color: var(--tinta-suave); }
+.contacto__campo-ancho { grid-column: 1 / -1; }
+.contacto__formulario input, .contacto__formulario textarea {
+  width: 100%;
+  min-height: var(--toque);
+  padding: 0.3rem 0.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--tinta);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--f-pie);
+  font-style: italic;
+  font-size: 1.2rem;
+}
+.contacto__formulario textarea {
+  resize: vertical;
+  line-height: 2rem;
+  /* renglones: una línea fina por cada renglón de escritura */
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), rgb(14 13 11 / 0.25) calc(2rem - 1px) 2rem);
+  background-attachment: local;
+}
+.contacto__formulario input:focus, .contacto__formulario textarea:focus { outline: none; border-bottom-color: var(--ambar-profundo); box-shadow: 0 1px 0 var(--ambar-profundo); }
+.contacto__formulario [aria-invalid='true'] { border-bottom-color: var(--lacre); box-shadow: 0 1px 0 var(--lacre); }
+.contacto__formulario ::placeholder { color: color-mix(in srgb, var(--tinta) 45%, transparent); }
+.contacto__enviar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
+.contacto__enviar .pie { margin: 0; max-width: 34ch; }
+.contacto__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--toque);
+  padding: 0.4rem 1.2rem;
+  border: 1px solid var(--tinta);
+  outline: 1px solid color-mix(in srgb, var(--tinta) 40%, transparent);
+  outline-offset: 3px;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--f-rotulo);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-rotulo);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+.contacto__boton:hover { background: var(--tinta); color: var(--marfil); }
+.contacto__boton .icono { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 860px) {
+  .contacto__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .contacto__lamina { position: static; order: 2; max-width: 26rem; justify-self: center; width: 100%; }
+  .contacto__formulario { grid-template-columns: minmax(0, 1fr); }
+  .contacto__ficha { padding: 1.4rem 1.3rem 1.2rem; }
+}

@@ -1,0 +1,116 @@
+/* ─────────────────────────────────────────────────────────────
+   Papel viejo: base + grano + arrugas + manchas + bordes + viñeta
+   Las texturas de arrugas y grano son las mismas de la etiqueta
+   (extraídas del PDF), para que el sitio y la botella compartan papel.
+   ───────────────────────────────────────────────────────────── */
+
+/* Variante por defecto: papel salvia (la etiqueta). La base clara + multiplicar texturas ≈ #D2D0C3 */
+.pliego {
+  --papel-base: #f1eedd; /* base del PDF; con texturas ≈ #D2D0C3 */
+  --papel-tinta: var(--tinta);
+  --arrugas-opacidad: 1;
+  --grano-opacidad: 1;
+  --arrugas-escala: 1700px;
+  position: relative;
+  isolation: isolate;
+  color: var(--papel-tinta);
+  background-color: var(--papel-base);
+}
+/* Arrugas + grano de la etiqueta, multiplicados sobre el color base */
+.pliego::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('/textures/papel-arrugas.webp'), url('/textures/papel-grano.webp');
+  background-size: var(--arrugas-escala) auto, 620px auto;
+  background-repeat: repeat;
+  background-blend-mode: multiply;
+  mix-blend-mode: multiply;
+  opacity: var(--arrugas-opacidad);
+}
+
+.papel--marfil { --papel-base: #fbf4e2; --arrugas-opacidad: 0.8; }
+.papel--crema { --papel-base: #f8efdb; --arrugas-opacidad: 0.55; }
+.papel--ambar { /* pergamino para el capítulo de la botella */
+  --papel-base: #e9c98d;
+  --arrugas-opacidad: 0.85;
+}
+.papel--selva { /* papel oscuro: cartón/cuero; termina en el mismo tono que el umbral de la selva */
+  --papel-base: var(--selva);
+  --papel-tinta: #e9e4d3;
+  --arrugas-opacidad: 0.55;
+  color-scheme: dark;
+}
+.papel--selva::before { mix-blend-mode: multiply; }
+
+/* ── Grano vivo: superposición fija, animada por pasos (≈ 4 fps) ── */
+.textura-grano {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.13;
+}
+.textura-grano::before {
+  content: '';
+  position: absolute;
+  inset: -120px;
+  background: url('/textures/grano-fino.png') 0 0 / 256px 256px repeat;
+  animation: grano 1s steps(4) infinite;
+}
+@keyframes grano {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-37px, 61px); }
+  50% { transform: translate(83px, -19px); }
+  75% { transform: translate(-71px, -88px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── Viñeta: esquinas oscurecidas como pliego envejecido ── */
+.textura-vineta {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 125% 95% at 50% 45%, transparent 60%, rgb(60 42 18 / 0.1) 86%, rgb(40 26 10 / 0.22) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* ── Manchas y foxing (SVG generado con semilla en components/paper.ts) ── */
+.manchas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.manchas svg { width: 100%; height: 100%; display: block; }
+
+/* ── Borde rasgado: máscara generada por components/paper.ts ── */
+.borde-rasgado-sup { mask: var(--mascara-rasgado) top / 100% 100% no-repeat; -webkit-mask: var(--mascara-rasgado) top / 100% 100% no-repeat; }
+
+/* ── Pliegue: línea de doblez con iluminación fingida ── */
+.pliegue {
+  position: absolute;
+  left: 0; right: 0;
+  height: 26px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0, rgb(0 0 0 / 0.07) 45%, rgb(255 255 255 / 0.35) 52%, rgb(0 0 0 / 0.04) 60%, transparent 100%);
+  mix-blend-mode: multiply;
+  transform-origin: center;
+}
+
+/* Dispositivos débiles o movimiento reducido: grano quieto y más tenue */
+@media (prefers-reduced-motion: reduce) {
+  .textura-grano { opacity: 0.14; }
+  .textura-grano::before { animation: none; }
+}
+html.textura-ligera .textura-grano { opacity: 0.12; }
+html.textura-ligera .textura-grano::before { animation: none; }
+html.textura-ligera .pliego::before { background-image: url('/textures/papel-grano.webp'); background-size: 700px auto; }

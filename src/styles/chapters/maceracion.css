@@ -1,0 +1,189 @@
+/* Capítulo VII — Mesa del naturalista (arrastre libre) */
+.maceracion { height: 260svh; padding: 0; }
+
+.maceracion__ventana {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;          /* en táctil: lo vertical es scroll, lo horizontal es arrastre */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.maceracion__ventana.es-arrastrando { cursor: grabbing; }
+.maceracion__ventana:focus-visible { outline: 3px solid var(--ambar-profundo); outline-offset: -6px; }
+
+.mesa {
+  position: relative;
+  width: max(210vw, 2100px);
+  height: max(230svh, 1900px);
+  will-change: transform;
+}
+.pieza[data-pieza="uchuva"] { --px: 25%; --py: 50%; }
+.pieza[data-pieza="fresa"] { --px: 75%; --py: 46%; }
+.pieza[data-pieza="cereza"] { --px: 27%; --py: 82%; }
+.pieza[data-pieza="canela"] { --px: 73%; --py: 80%; }
+
+/* Hilos rojos del centro a cada espécimen, como en un tablero de campo */
+.mesa__hilos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mesa__hilos path { fill: none; stroke: var(--lacre); stroke-width: 1.4; stroke-dasharray: 6 5; opacity: 0.55; }
+
+/* Centro: la miel del Neotrópico */
+.mesa__centro {
+  position: absolute;
+  left: 50%; top: 22%;
+  translate: -50% -50%;
+  width: min(44rem, 80vw);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2.5rem 2rem;
+  /* aguada tenue de borde difuso en lugar de un disco plano */
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--papel-salvia) 70%, transparent) 55%, transparent);
+  border-radius: 50%;
+  aspect-ratio: 1.15;
+  align-content: center;
+}
+.mesa__centro .rotulo { color: var(--ambar-profundo); }
+.mesa__centro h2 { font-size: var(--t-h2); margin: 0; }
+.mesa__idea { font-family: var(--f-titular); font-style: italic; font-size: var(--t-lead); line-height: 1.2; margin: 0; max-width: 24ch; }
+.mesa__miel { position: relative; width: 8rem; margin-top: 0.4rem; }
+.mesa__miel svg { width: 100%; height: auto; }
+.mesa__miel-tag { left: 85%; top: 46%; }
+
+/* Especímenes */
+.pieza {
+  position: absolute;
+  left: var(--px); top: var(--py);
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: minmax(0, 28rem) minmax(0, 20rem);
+  align-items: center;
+  gap: 1.6rem;
+  outline: none;
+}
+.pieza__pliego {
+  position: relative;
+  padding: 1.6rem 1.6rem 1rem;
+  background: var(--marfil);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 22px 40px -22px rgb(40 26 10 / 0.55);
+  rotate: var(--pr);
+  transition: rotate 0.6s var(--ease-papel), translate 0.6s var(--ease-papel);
+}
+.pieza__pliego .especimen-svg { display: block; width: 100%; height: auto; }
+.pieza__fig { text-align: center; margin: 0.4rem 0 0; }
+.pieza:hover .pieza__pliego, .pieza:focus-visible .pieza__pliego, .pieza.es-abierta .pieza__pliego { rotate: 0deg; translate: 0 -6px; }
+.pieza:focus-visible .pieza__pliego { box-shadow: 0 0 0 3px var(--ambar-profundo), 0 22px 40px -22px rgb(40 26 10 / 0.55); }
+
+.pieza__ficha { display: grid; gap: 0.55rem; }
+.pieza__familia { color: var(--ambar-profundo); margin: 0; }
+.pieza__ficha h3 { font-size: var(--t-h3); font-weight: 500; margin: 0; line-height: 1; }
+.pieza__ficha h3 em { display: block; font-size: 0.55em; font-weight: 400; margin-top: 0.3rem; color: var(--tinta-suave); }
+.pieza__origen { margin: 0; font-size: 1rem; }
+.pieza__origen .rotulo { font-size: var(--t-micro); }
+.pieza__texto { margin: 0; font-size: var(--t-cuerpo); line-height: 1.45; }
+
+/* Minimapa de procedencia: aparece al pasar el puntero o al enfocar */
+.pieza__mapa {
+  margin: 0.4rem 0 0;
+  padding: 0.5rem;
+  background: var(--crema);
+  box-shadow: 0 10px 20px -12px rgb(40 26 10 / 0.5);
+  rotate: 1.5deg;
+  transform-origin: top left;
+  opacity: 0;
+  scale: 0.9;
+  transition: opacity 0.45s, scale 0.6s var(--ease-papel);
+}
+.pieza__mapa svg { display: block; width: 100%; height: auto; }
+.pieza:hover .pieza__mapa, .pieza:focus-within .pieza__mapa, .pieza.es-abierta .pieza__mapa { opacity: 1; scale: 1; }
+
+/* Utilería de la mesa */
+.mesa__nota {
+  position: absolute;
+  left: 50%; top: 56%;
+  translate: -50% 0;
+  rotate: -2deg;
+  font-family: var(--f-pie);
+  font-style: italic;
+  font-size: 1.4rem;
+  opacity: 0.75;
+}
+.mesa__rosa { position: absolute; left: 6%; top: 30%; width: 9rem; color: var(--tinta); opacity: 0.55; }
+.mesa__lupa { position: absolute; left: 47%; top: 64%; width: 12rem; height: auto; rotate: -18deg; }
+.mesa__hoja { position: absolute; width: 12rem; opacity: 0.6; filter: sepia(0.8) saturate(0.6); }
+.mesa__hoja svg { width: 100%; height: auto; }
+.mesa__hoja--1 { left: 9%; top: 6%; rotate: -32deg; }
+.mesa__hoja--2 { left: 88%; top: 62%; rotate: 140deg; }
+.mesa__regla {
+  position: absolute;
+  right: 6%; top: 40%;
+  width: 2.6rem; height: 28rem;
+  rotate: 8deg;
+  background:
+    repeating-linear-gradient(180deg, var(--tinta) 0 1px, transparent 1px 10px) left / 40% 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--tinta) 0 1.5px, transparent 1.5px 50px) left / 70% 100% no-repeat,
+    color-mix(in srgb, #c9a86a 70%, var(--marfil));
+  box-shadow: 0 10px 18px -10px rgb(40 26 10 / 0.6);
+  opacity: 0.85;
+}
+
+/* Pista de arrastre */
+.maceracion__pista {
+  position: absolute;
+  left: 50%; bottom: clamp(1.2rem, 4svh, 2.4rem);
+  translate: -50% 0;
+  margin: 0;
+  /* pista escrita a mano sobre la mesa, no una píldora de interfaz */
+  padding: 0.3rem 0.4rem 0.3rem 2.4rem;
+  background: none;
+  color: var(--tinta);
+  font-family: var(--f-pie);
+  font-style: italic;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s, translate 0.6s var(--ease-papel);
+}
+.maceracion__pista::before { /* mano/flechas */
+  content: '';
+  position: absolute;
+  left: 1rem; top: 50%;
+  width: 0.9rem; height: 0.9rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  border: 1px solid var(--tinta);
+  animation: arrastre 1.8s var(--ease-papel) infinite;
+}
+@keyframes arrastre { 0%, 100% { translate: -3px -50%; } 50% { translate: 5px -50%; } }
+.maceracion__pista.es-oculta { opacity: 0; translate: -50% 10px; }
+
+/* Lectura lineal (movimiento reducido / modo lectura): especímenes en columna */
+.maceracion--lineal { height: auto; }
+.maceracion--lineal .maceracion__ventana { position: static; height: auto; overflow: visible; cursor: auto; padding: clamp(4rem, 9vh, 7rem) var(--gutter); }
+.maceracion--lineal .mesa { width: auto; height: auto; display: grid; gap: 4rem; max-width: 1100px; margin: 0 auto; transform: none !important; }
+.maceracion--lineal .mesa__centro { position: static; translate: none; width: auto; aspect-ratio: auto; border-radius: 0; background: none; padding: 0; }
+.maceracion--lineal .pieza { position: static; translate: none; }
+.maceracion--lineal .pieza__mapa { opacity: 1; scale: 1; }
+.maceracion--lineal .mesa__hilos, .maceracion--lineal .mesa__rosa, .maceracion--lineal .mesa__regla, .maceracion--lineal .maceracion__pista, .maceracion--lineal .mesa__nota { display: none; }
+
+@media (max-width: 860px) {
+  /* Franja horizontal: el scroll la recorre de lado */
+  .maceracion { height: 420svh; }
+  .mesa { width: 520vw; height: 100svh; }
+  .mesa__centro { left: 10%; top: 50%; width: 86vw; padding: 1.5rem; aspect-ratio: auto; border-radius: 2rem; }
+  .pieza { grid-template-columns: minmax(0, 80vw); gap: 0.7rem; --py: 52%; }
+  .pieza[data-pieza="uchuva"] { --px: 29%; --py: 52%; }
+  .pieza[data-pieza="fresa"] { --px: 49%; --py: 52%; }
+  .pieza[data-pieza="cereza"] { --px: 69%; --py: 52%; }
+  .pieza[data-pieza="canela"] { --px: 89%; --py: 52%; }
+  .pieza__pliego { width: 62vw; padding: 1rem 1rem 0.6rem; justify-self: center; }
+  .pieza__ficha { gap: 0.35rem; }
+  .pieza__ficha h3 { font-size: 1.6rem; }
+  .pieza__texto { font-size: 0.98rem; line-height: 1.38; }
+  .pieza__mapa { opacity: 1; scale: 1; width: 62%; margin-top: 0.2rem; }
+  .mesa__hilos, .mesa__rosa, .mesa__regla, .mesa__lupa, .mesa__hoja, .mesa__nota { display: none; }
+  .maceracion--lineal .pieza { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,578 @@
+{
+  "meta": {
+    "titulo": "Berkana — Hidromiel del Neotrópico",
+    "descripcion": "Hidromiel artesanal de Barbosa, Antioquia, hecha con miel de árbol de caucho (Hevea brasiliensis) de Tarazá y macerada con uchuva, fresa, cereza y canela."
+  },
+  "ui": {
+    "saltar": "Saltar al contenido",
+    "menuAbrir": "Abrir el índice",
+    "menuCerrar": "Cerrar el índice",
+    "menuTitulo": "Índice del herbario",
+    "inicio": "Volver a la portada"
+  },
+  "preloader": {
+    "estado": "Herborizando…",
+    "listo": "Láminas listas",
+    "edadPregunta": "Este cuaderno habla de una bebida alcohólica. ¿Eres mayor de edad?",
+    "edadSi": "Sí, entrar al herbario",
+    "edadNo": "Aún no",
+    "edadRechazo": "Vuelve cuando cumplas la mayoría de edad. El herbario te esperará.",
+    "edadAviso": "Al entrar confirmas que tienes 18 años o más."
+  },
+  "capitulos": [
+    {
+      "id": "portada",
+      "numero": "I",
+      "titulo": "Portada"
+    },
+    {
+      "id": "manifiesto",
+      "numero": "II",
+      "titulo": "Manifiesto"
+    },
+    {
+      "id": "neotropico",
+      "numero": "III",
+      "titulo": "Neotrópico"
+    },
+    {
+      "id": "caucho",
+      "numero": "IV",
+      "titulo": "El árbol de caucho"
+    },
+    {
+      "id": "proceso",
+      "numero": "V",
+      "titulo": "Del nectario a la botella"
+    },
+    {
+      "id": "botella",
+      "numero": "VI",
+      "titulo": "La botella"
+    },
+    {
+      "id": "maceracion",
+      "numero": "VII",
+      "titulo": "Especímenes de otras latitudes"
+    },
+    {
+      "id": "historia",
+      "numero": "VIII",
+      "titulo": "Historia de la hidromiel"
+    },
+    {
+      "id": "cocteles",
+      "numero": "IX",
+      "titulo": "La carta"
+    },
+    {
+      "id": "contacto",
+      "numero": "X",
+      "titulo": "Dónde conseguirla"
+    }
+  ],
+  "portada": {
+    "h1": "Berkana, hidromiel del Neotrópico",
+    "rotulo": "Hidromiel del Neotrópico",
+    "subtitulo": "Hecha con miel de <em>Hevea brasiliensis</em>. Elaborada en Barbosa, Antioquia.",
+    "marquesina": [
+      "Hidromiel del",
+      "Neotrópico",
+      "·",
+      "Semiseca",
+      "·",
+      "Barbosa, Antioquia",
+      "·"
+    ],
+    "marquesinaResaltada": "Neotrópico",
+    "etiquetas": [
+      {
+        "titulo": "Miel de Tarazá",
+        "detalle": "Bajo Cauca antioqueño"
+      },
+      {
+        "titulo": "Maceración",
+        "detalle": "uchuva, fresa, cereza y canela"
+      },
+      {
+        "titulo": "Lote",
+        "detalle": "26/11/2026"
+      }
+    ],
+    "lamina": "<span class=\"fig\">Fig. 1</span> — <em>Hevea brasiliensis</em>, hoja trifoliolada con nectarios extraflorales"
+  },
+  "enPreparacion": "Lámina en preparación",
+  "manifiesto": {
+    "rotulo": "Capítulo II · Manifiesto",
+    "frase": "Una bebida antigua, hecha con la <span class=\"resaltado\">paciencia</span> de un herbario.",
+    "parrafos": [
+      "Berkana es una hidromiel artesanal elaborada en Barbosa, Antioquia. Nace de una miel con origen: la que las abejas de Tarazá, en el Bajo Cauca antioqueño, hacen con el néctar que el árbol de caucho segrega por sus hojas nuevas.",
+      "A esa miel la acompañan uchuva, fresa, cereza y canela. Del árbol a la copa, sin atajos."
+    ],
+    "nombre": {
+      "titulo": "Berkana",
+      "detalle": "Runa del abedul · el renacer"
+    },
+    "nombreTexto": "El nombre viene de la runa nórdica del abedul, asociada al renacer: un guiño discreto, como la valquiria de la etiqueta.",
+    "lamina": "<span class=\"fig\">Fig. 2</span> — Etiqueta frontal de Berkana Semiseca",
+    "lamina_alt": "Etiqueta frontal de Berkana: la palabra Berkana en caligrafía, el texto Hidromiel del Neotrópico, Semiseca 12 %, 750 ml, y la fotografía de una estatua de una valquiria con casco alado que sostiene a un guerrero."
+  },
+  "neotropico": {
+    "rotulo": "Capítulo III · Neotrópico",
+    "titulo": "El trópico del <em>Nuevo Mundo</em>",
+    "bloques": [
+      {
+        "titulo": "Un reino biogeográfico",
+        "texto": "Neotrópico es el nombre de la región biogeográfica de los trópicos americanos. Se extiende desde las tierras bajas tropicales de México, por Centroamérica y las Antillas, hasta Suramérica."
+      },
+      {
+        "titulo": "La selva más extensa",
+        "texto": "Ningún otro reino reúne tanta selva húmeda tropical, con la Amazonía como corazón. Entre sus plantas notables está el árbol de caucho, <em>Hevea brasiliensis</em>, que también crece silvestre en el Bajo Cauca antioqueño, donde nace nuestra miel."
+      },
+      {
+        "titulo": "Colombia, en el centro",
+        "texto": "Colombia está entre los países con más plantas del planeta."
+      }
+    ],
+    "cifras": [
+      {
+        "valor": 27860,
+        "prefijo": "≈ ",
+        "sufijo": "",
+        "texto": "especies de plantas y líquenes registradas"
+      },
+      {
+        "valor": 1,
+        "prefijo": "",
+        "sufijo": ".º",
+        "texto": "en especies de orquídeas"
+      },
+      {
+        "valor": 3,
+        "prefijo": "",
+        "sufijo": ".º",
+        "texto": "en especies de palmas"
+      }
+    ],
+    "fuente": "Fuente: Ministerio de Ambiente y Desarrollo Sostenible (2019), con datos del <em>Catálogo de plantas y líquenes de Colombia</em> (Bernal, Gradstein y Celis, eds., 2019).",
+    "lamina": "<span class=\"fig\">Fig. 3</span> — El Neotrópico, de México al sur de Suramérica. Colombia resaltada; Tarazá señalada. Límite norte aproximado.",
+    "lamina_alt": "Mapa grabado de las Américas tropicales con los trópicos de Cáncer y Capricornio y el ecuador. La región al sur del trópico de Cáncer aparece sombreada con trama; Colombia está resaltada en color lacre y Tarazá marcada con un punto.",
+    "umbral": "Descender a la selva",
+    "umbralPie": "<span class=\"fig\">Fig. 4</span> — Bosque tropical, grabado de la etiqueta trasera de Berkana."
+  },
+  "caucho": {
+    "rotulo": "Capítulo IV · El árbol de caucho",
+    "titulo": "<em>Hevea brasiliensis,</em> de la copa a la raíz",
+    "entrada": "Un árbol alto de la selva amazónica, de la familia de las euforbiáceas. Su miel no viene de las flores: viene de las hojas nuevas.",
+    "instruccion": "Toca los puntos para mirarlos con la lupa",
+    "instruccionFina": "Pasa el puntero por los puntos para mirarlos con la lupa",
+    "profundidad": [
+      "Copa",
+      "Tronco",
+      "Raíz"
+    ],
+    "puntos": [
+      {
+        "id": "hoja",
+        "titulo": "Hoja trifoliolada",
+        "fig": "Fig. 5a",
+        "texto": "Cada hoja tiene tres folíolos sobre un pecíolo largo. Una vez al año el árbol las pierde y, tras unas semanas desnudo, rebrota con hojas nuevas de tono cobrizo: es la refoliación."
+      },
+      {
+        "id": "nectarios",
+        "titulo": "Nectarios extraflorales",
+        "fig": "Fig. 5b",
+        "texto": "En el ápice del pecíolo, donde nacen los folíolos, hay glándulas que secretan néctar mientras la hoja es joven, durante la refoliación. <strong>De aquí viene la miel</strong>: no de las flores ni de la polinización. En muchas plantas este néctar atrae insectos, como abejas y hormigas, que de paso defienden los brotes."
+      },
+      {
+        "id": "flores",
+        "titulo": "Flores monoicas",
+        "fig": "Fig. 5c",
+        "texto": "Pequeñas y reunidas en racimos. El árbol es monoico: en la misma inflorescencia hay flores masculinas, más numerosas, y flores femeninas."
+      },
+      {
+        "id": "fruto",
+        "titulo": "Fruto explosivo",
+        "fig": "Fig. 5d",
+        "texto": "Una cápsula de tres lóbulos, con una semilla en cada uno. Al secarse se abre de golpe y lanza las semillas hasta unos 15 metros; los ríos de la selva se encargan de llevarlas más lejos."
+      },
+      {
+        "id": "corteza",
+        "titulo": "Corteza y látex",
+        "fig": "Fig. 5e",
+        "texto": "Bajo la corteza corren los vasos laticíferos, que guardan el látex: la savia lechosa de la que sale el caucho natural. Se recoge con un corte inclinado, la sangría, y gotea a una taza. El nombre <em>Hevea</em> viene de una voz indígena sudamericana para este árbol; en español sobrevive como <em>jebe</em>."
+      },
+      {
+        "id": "origen",
+        "titulo": "Origen y viaje",
+        "fig": "Fig. 5f",
+        "texto": "Nativa de las tierras bajas de la Amazonía y la Orinoquía, Colombia incluida. En 1876 semillas recogidas en Santarém (Brasil) germinaron en Kew, Londres, y sus plántulas viajaron al sudeste asiático. En Tarazá, en el Bajo Cauca antioqueño, con clima de selva tropical, crecen los árboles silvestres de los que viene nuestra miel."
+      }
+    ],
+    "lamina": "<span class=\"fig\">Fig. 5</span> — <em>Hevea brasiliensis</em> (Euphorbiaceae): copa con hojas, flores y fruto; tronco en sangría; raíces.",
+    "lamina_alt": "Lámina grabada vertical de un árbol de caucho: copa con hojas trifolioladas, un racimo de flores y una cápsula que se abre lanzando semillas; tronco con el corte de sangría y una taza que recoge látex; raíces bajo la línea del suelo.",
+    "matiz": "«La miel de caucho es clara, suave y cristaliza con facilidad.»",
+    "matizPie": "Así la describen apicultores de Vietnam, donde es una miel común. Es una característica general, no una garantía de cada lote.",
+    "cerrar": "Cerrar la lupa"
+  },
+  "proceso": {
+    "rotulo": "Capítulo V · Del nectario a la botella",
+    "titulo": "Seis estaciones, <em>sin atajos</em>",
+    "entrada": "Del néctar de una hoja nueva a una copa de hidromiel. Sigue bajando y el cuaderno avanza de lado.",
+    "pista": "Sigue bajando",
+    "estaciones": [
+      {
+        "id": "nectar",
+        "titulo": "Néctar extrafloral",
+        "fig": "Fig. 6",
+        "lugar": "Tarazá, Bajo Cauca",
+        "texto": "Cuando renuevan sus hojas, los cauchos silvestres de Tarazá secretan néctar en el ápice del pecíolo. Es breve: dura lo que tarda la hoja en madurar.",
+        "alt": "Aumento del ápice del pecíolo de una hoja de caucho, con tres glándulas y una gota de néctar."
+      },
+      {
+        "id": "miel",
+        "titulo": "Miel",
+        "fig": "Fig. 7",
+        "lugar": "El panal",
+        "texto": "Las abejas recogen ese néctar, le quitan agua y lo guardan en las celdas del panal, que sellan con cera cuando la miel está lista.",
+        "alt": "Panal con celdas de miel y celdas selladas con cera, y una abeja posada."
+      },
+      {
+        "id": "mosto",
+        "titulo": "Mosto",
+        "fig": "Fig. 8",
+        "lugar": "La vasija",
+        "texto": "La miel se disuelve en agua: ese mosto es el punto de partida de toda hidromiel. Las proporciones son de la casa.",
+        "alt": "Hilo de miel que cae de una cuchara a una vasija con agua."
+      },
+      {
+        "id": "fermentacion",
+        "titulo": "Fermentación",
+        "fig": "Fig. 9",
+        "lugar": "La levadura",
+        "texto": "Las levaduras (<em>Saccharomyces</em>) se alimentan de los azúcares de la miel y los convierten en alcohol y dióxido de carbono. Las burbujas suben mientras trabajan.",
+        "alt": "Levaduras vistas al microscopio: células ovaladas, una de ellas con una yema."
+      },
+      {
+        "id": "maceracion",
+        "titulo": "Maceración",
+        "fig": "Fig. 10",
+        "lugar": "De otras latitudes",
+        "texto": "La hidromiel reposa con uchuva, fresa, cereza y canela. Así gana su carácter ultrafrutal.",
+        "alt": "Uchuva dentro de su cáliz, fresa, dos cerezas y dos rollos de canela."
+      },
+      {
+        "id": "botella",
+        "titulo": "Reposo y botella",
+        "fig": "Fig. 11",
+        "lugar": "Barbosa, Antioquia",
+        "texto": "Después del reposo llega a la botella. Cada una lleva en la etiqueta la fecha de su lote.",
+        "alt": "Botella de Berkana con cápsula negra, cuadrito dorado y la etiqueta."
+      }
+    ]
+  },
+  "maceracion": {
+    "rotulo": "Capítulo VII · Especímenes de otras latitudes",
+    "titulo": "La mesa del <em>naturalista</em>",
+    "idea": "Una miel del Neotrópico encuentra frutos de otras latitudes.",
+    "pistaFina": "Arrastra la mesa para recorrerla",
+    "pistaTactil": "Desliza de lado para recorrer la mesa",
+    "teclado": "Mesa del naturalista: usa las flechas para moverla o Tab para ir de espécimen en espécimen.",
+    "centro": {
+      "titulo": "Miel de <em>Hevea</em>",
+      "detalle": "Tarazá · Neotrópico"
+    },
+    "especimenes": [
+      {
+        "id": "uchuva",
+        "nombre": "Uchuva",
+        "cientifico": "Physalis peruviana",
+        "familia": "Solanaceae",
+        "origen": "Andes de Suramérica",
+        "fig": "Fig. 12",
+        "texto": "Una baya dorada guardada en un farolito de papel: el cáliz, que crece y la envuelve mientras madura. Es andina, la vecina más cercana de la miel en esta mesa.",
+        "mapa": [
+          "andes"
+        ],
+        "alt": "Rama de uchuva con hojas acorazonadas y dos cálices, uno abierto que deja ver la baya."
+      },
+      {
+        "id": "fresa",
+        "nombre": "Fresa",
+        "cientifico": "Fragaria × ananassa",
+        "familia": "Rosaceae",
+        "origen": "Bretaña (Francia), hacia 1750, con padres americanos",
+        "fig": "Fig. 13",
+        "texto": "La fresa de jardín nació en Europa, pero sus padres son americanos: hacia 1750, en Bretaña, se cruzaron la fresa de Chile (<em>F. chiloensis</em>), llegada a Francia en 1714, y la de Virginia (<em>F. virginiana</em>).",
+        "mapa": [
+          "chile",
+          "virginia",
+          "bretana"
+        ],
+        "alt": "Planta de fresa con una hoja trifoliolada dentada, una flor blanca y un fruto."
+      },
+      {
+        "id": "cereza",
+        "nombre": "Cereza",
+        "cientifico": "Prunus avium",
+        "familia": "Rosaceae",
+        "origen": "Europa y Asia occidental",
+        "fig": "Fig. 14",
+        "texto": "Entra a la maceración como cereza dulce en almíbar. El cerezo dulce es nativo de Europa, Asia occidental y el norte de África.",
+        "mapa": [
+          "europa",
+          "asiaOcc"
+        ],
+        "alt": "Par de cerezas con sus pedúnculos, una hoja dentada y flores de cerezo."
+      },
+      {
+        "id": "canela",
+        "nombre": "Canela",
+        "cientifico": "Cinnamomum verum",
+        "familia": "Lauraceae",
+        "origen": "Sri Lanka",
+        "fig": "Fig. 15",
+        "texto": "Canela de Ceilán: la corteza interna del canelo, que al secarse se enrolla sobre sí misma. El árbol es nativo de Sri Lanka; sus hojas tienen tres nervios marcados que nacen de la base.",
+        "mapa": [
+          "srilanka"
+        ],
+        "alt": "Rollos de canela, un trozo de corteza y una hoja de canelo con tres nervios principales."
+      }
+    ],
+    "verMapa": "Procedencia",
+    "nota": "Notas de campo — cuatro procedencias, una sola copa."
+  },
+  "historia": {
+    "rotulo": "Capítulo VIII · Historia de la hidromiel",
+    "titulo": "Nueve mil años <em>de miel fermentada</em>",
+    "entrada": "Antes que el vino de uva, ya había bebidas de miel. Una cuerda de etiquetas, de la China neolítica a la selva maya.",
+    "marquesina": [
+      "MEDHU",
+      "·",
+      "HYDROMELI",
+      "·",
+      "BALCHÉ",
+      "·",
+      "MEAD",
+      "·",
+      "MET",
+      "·",
+      "MEDOVUKHA",
+      "·"
+    ],
+    "hitos": [
+      {
+        "id": "jiahu",
+        "fecha": "≈ 7000 a. C.",
+        "lugar": "Jiahu, China",
+        "titulo": "La bebida más antigua conocida",
+        "texto": "En vasijas de una aldea neolítica, el análisis químico encontró restos de una bebida fermentada de arroz, miel y fruta (espino o uva).",
+        "fuente": "McGovern y col., <em>PNAS</em> (2004)"
+      },
+      {
+        "id": "medhu",
+        "fecha": "Prehistoria",
+        "lugar": "Europa",
+        "titulo": "Una palabra muy vieja",
+        "texto": "La raíz indoeuropea <em>médʰu</em>, «miel, bebida de miel», sigue viva en el inglés <em>mead</em>, el alemán <em>Met</em>, el ruso <em>medovukha</em> y el griego <em>méthu</em>.",
+        "fuente": "Etymonline; Wiktionary (raíz <em>*médʰu-</em>)"
+      },
+      {
+        "id": "hydromeli",
+        "fecha": "Siglo I d. C.",
+        "lugar": "Grecia y Roma",
+        "titulo": "<em>Hydromeli</em>: agua y miel",
+        "texto": "Plinio el Viejo dedica un capítulo de su <em>Historia natural</em> a la <em>hydromeli</em>, la bebida hecha solo con agua y miel, y cuenta que en ningún lugar se la apreciaba tanto como en Frigia.",
+        "fuente": "Plinio, <em>Historia natural</em>, libro XIV"
+      },
+      {
+        "id": "kvasir",
+        "fecha": "Siglo XIII (Edda)",
+        "lugar": "Islandia",
+        "titulo": "El hidromiel de la poesía",
+        "texto": "En la <em>Edda</em> de Snorri, los enanos Fjalar y Galar mezclan con miel la sangre del sabio Kvasir; quien la bebe se vuelve poeta. Odín la roba de la montaña de Suttungr, donde la guardaba Gunnlöð.",
+        "fuente": "Snorri Sturluson, <em>Skáldskaparmál</em>"
+      },
+      {
+        "id": "balche",
+        "fecha": "800–850 d. C.",
+        "lugar": "Pacbitun, Belice",
+        "titulo": "<em>Balché</em>, la bebida ritual maya",
+        "texto": "Corteza del árbol de balché (<em>Lonchocarpus violaceus</em>) fermentada en agua con miel. En un vaso de mármol de Pacbitun se hallaron sus residuos, una de las primeras evidencias químicas del <em>balché</em>. Hoy Yucatán conserva otra bebida de miel, el <em>xtabentún</em>, un licor de anís y miel.",
+        "fuente": "Residuos absorbidos, vaso Ulúa de Pacbitun (2022)"
+      },
+      {
+        "id": "meliponas",
+        "fecha": "Antes de 1492",
+        "lugar": "Neotrópico",
+        "titulo": "La miel de las abejas sin aguijón",
+        "texto": "La abeja melífera (<em>Apis mellifera</em>) llegó con los europeos. Antes, la miel americana venía de abejas sin aguijón, como la <em>xunán kab</em> maya (<em>Melipona beecheii</em>). El Neotrópico reúne la mayor diversidad de estas abejas del mundo.",
+        "fuente": "Wikipedia, «Stingless bee»; «Melipona beecheii»"
+      }
+    ],
+    "cierre": "Berkana continúa esa historia en Antioquia."
+  },
+  "cocteles": {
+    "rotulo": "Capítulo IX · La carta",
+    "titulo": "Cuatro momentos, <em>una misma miel</em>",
+    "entrada": "La carta de la casa: del aperitivo a la noche, cuatro maneras de servir Berkana.",
+    "instruccionFina": "Arrastra la carta para pasar las páginas",
+    "instruccionTactil": "Desliza para pasar las páginas",
+    "anterior": "Cóctel anterior",
+    "siguiente": "Cóctel siguiente",
+    "insignia": "Insignia de la casa",
+    "items": [
+      {
+        "id": "brisa",
+        "nombre": "Brisa",
+        "momento": "El aperitivo",
+        "descripcion": "Ligero, brillante y floral: un spritz contemporáneo donde la hidromiel conserva el protagonismo.",
+        "ingredientes": [
+          "Hidromiel",
+          "Amaretto",
+          "Soda",
+          "Twist de naranja"
+        ],
+        "copa": "Copa de vino blanco",
+        "fig": "Fig. 16",
+        "alt": "Brisa servida en copa de vino blanco con hielo y un twist de naranja; detrás, una botella de Berkana."
+      },
+      {
+        "id": "claro",
+        "nombre": "Claro",
+        "momento": "La tarde",
+        "descripcion": "La luz atravesando el dosel del bosque. El cóctel más refrescante de la casa.",
+        "ingredientes": [
+          "Hidromiel",
+          "Naranja",
+          "Limón",
+          "Soda",
+          "Twist de naranja"
+        ],
+        "copa": "Copa balón",
+        "fig": "Fig. 17",
+        "alt": "Claro servido en copa balón con hielo y un twist de naranja; detrás, una botella de Berkana."
+      },
+      {
+        "id": "dosel",
+        "nombre": "Dosel",
+        "momento": "La sobremesa",
+        "descripcion": "El cóctel insignia de Berkana: hidromiel y café colombiano en diálogo minimalista.",
+        "ingredientes": [
+          "Hidromiel",
+          "Cold brew colombiano",
+          "Twist de naranja"
+        ],
+        "copa": "Vaso rocks",
+        "fig": "Fig. 18",
+        "insignia": true,
+        "alt": "Dosel servido en vaso rocks con un gran cubo de hielo; el café oscurece el fondo del vaso; detrás, una botella de Berkana."
+      },
+      {
+        "id": "fogon",
+        "nombre": "Fogón",
+        "momento": "La noche",
+        "descripcion": "La interpretación cálida de Berkana. Reconfortante, servida caliente.",
+        "ingredientes": [
+          "Hidromiel",
+          "Infusión de maracuyá y jengibre"
+        ],
+        "copa": "Taza de cerámica",
+        "fig": "Fig. 19",
+        "alt": "Fogón servido caliente en una taza de cerámica clara, con vapor; detrás, una botella de Berkana."
+      }
+    ],
+    "pie": "Cada copa nace de Berkana, hidromiel semiseca {abv} %, elaborada con miel de <em>Hevea brasiliensis</em>."
+  },
+  "contacto": {
+    "rotulo": "Capítulo X · Dónde conseguirla",
+    "titulo": "Del Neotrópico <em>a tu mesa</em>",
+    "entrada": "Berkana se elabora en Barbosa, Antioquia, en el extremo norte del valle de Aburrá. Su distribuidor principal es 1030 Café, en Bello; también puedes pedirla escribiéndonos directamente.",
+    "distribuidor": {
+      "etiqueta": "Distribuidor principal",
+      "nombre": "1030 Café",
+      "lema": "Café de origen &amp; encuentro.",
+      "direccion": "Centro Comercial Plaza Beillín · Av. 40 Diagonal 55A #41, Hermosa Provincia",
+      "ciudad": "Bello, Antioquia",
+      "instagram": "https://www.instagram.com/cafe1030_/",
+      "usuario": "@cafe1030_",
+      "enlaces": "https://tr.ee/dxiHqpcBeP",
+      "mapa": "https://maps.app.goo.gl/xRXarwm9D4mjAW4v6",
+      "verInstagram": "Instagram",
+      "verEnlaces": "Carta y enlaces",
+      "verMapa": "Cómo llegar"
+    },
+    "directo": {
+      "etiqueta": "Pedidos directos",
+      "texto": "Los números de la etiqueta. Escríbenos por WhatsApp o llámanos; precios, pedidos y envíos los conversamos por chat.",
+      "whatsapp": "WhatsApp",
+      "llamar": "Llamar",
+      "principal": "Principal"
+    },
+    "formulario": {
+      "titulo": "Escríbenos una nota",
+      "texto": "Se abre WhatsApp con tu mensaje listo para enviar; no guardamos nada.",
+      "nombre": "Tu nombre",
+      "ciudad": "Ciudad",
+      "mensaje": "Mensaje",
+      "mensajeEjemplo": "Quisiera saber cómo conseguir una botella…",
+      "enviar": "Abrir WhatsApp",
+      "saludo": "Hola, Berkana. Soy {nombre}{ciudad}.",
+      "deCiudad": ", de {ciudad}"
+    },
+    "esquema": "Esquema del valle de Aburrá, sin escala: el río Medellín corre hacia el norte, de Bello a Barbosa.",
+    "pieEsquema": "Esquema sin escala"
+  },
+  "botella": {
+    "rotulo": "Capítulo VI · La botella",
+    "titulo": "El hallazgo, <em>en la mano</em>",
+    "entrada": "Al final de la expedición: vidrio flint, la miel del caucho vuelta hidromiel y una etiqueta que cuenta de dónde viene.",
+    "instruccionFina": "Arrastra para girarla · doble clic para verla de frente · haz clic y usa la rueda para acercarte",
+    "instruccionTactil": "Desliza para girarla · pellizca para acercarte · toca dos veces para verla de frente",
+    "frente": "Etiqueta frontal",
+    "trasera": "Etiqueta trasera",
+    "lienzo": "Botella de Berkana en 3D. Arrastra o usa las flechas para girarla, más y menos para acercarte, F para la etiqueta frontal y T para la trasera.",
+    "cargando": "Soplando el vidrio…",
+    "sinWebgl": "Tu navegador no puede mostrar la botella en 3D; aquí está su lámina.",
+    "rotulos": [
+      {
+        "id": "capsula",
+        "titulo": "Cápsula",
+        "detalle": "negra, cuadrito y tope dorados"
+      },
+      {
+        "id": "etiqueta",
+        "titulo": "Semiseca {abv} %",
+        "detalle": "{ml} ml"
+      },
+      {
+        "id": "liquido",
+        "titulo": "Ámbar con velo",
+        "detalle": "miel de Hevea, Tarazá"
+      },
+      {
+        "id": "trasera",
+        "titulo": "Lote {lote}",
+        "detalle": "Barbosa, Antioquia"
+      }
+    ],
+    "ficha": [
+      [
+        "Envase",
+        "vidrio flint, 750 ml"
+      ],
+      [
+        "Cierre",
+        "corcho B.30 y cápsula termoencogible"
+      ],
+      [
+        "Contenido",
+        "hidromiel semiseca, {abv} % vol."
+      ],
+      [
+        "Lote",
+        "{lote}"
+      ]
+    ]
+  }
+}

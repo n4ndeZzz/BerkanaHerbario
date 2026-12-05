@@ -1,0 +1,116 @@
+/* Capítulo I — Portada */
+.portada {
+  min-height: 100svh;
+  padding: 0;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr); /* que la marquesina (120vw) no ensanche la columna */
+  overflow: clip;
+}
+
+.portada__escena {
+  position: relative;
+  min-height: max(560px, calc(100svh - 7.5rem));
+  display: grid;
+  align-content: center;
+  padding: 6rem var(--gutter) 3.5rem;
+}
+
+.portada__cabeza {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.portada__rotulo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 0.9em;
+  max-width: none;
+  margin: 0 0 clamp(0.25rem, 1.5vh, 1rem) 6%;
+  color: var(--tinta-suave);
+}
+
+.portada__wordmark {
+  width: min(80vw, 1120px);
+  color: var(--tinta);
+  line-height: 0;
+}
+.portada__wordmark svg { width: 100%; height: auto; overflow: visible; }
+
+.portada__sub {
+  font-family: var(--f-titular);
+  font-size: var(--t-lead);
+  line-height: 1.25;
+  max-width: 24ch;
+  margin: clamp(0.75rem, 2vh, 1.5rem) 0 0 min(46%, 40rem);
+}
+.portada__sub em { font-style: italic; }
+
+/* Lámina de la hoja: a la derecha, detrás del wordmark */
+.portada__lamina {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  right: calc(max(1.5vw, 50% - 720px) + 6vw);
+  top: 7%;
+  width: clamp(260px, 24vw, 400px);
+  rotate: 7deg;
+}
+.portada__lamina .lamina-svg { width: 100%; height: auto; overflow: visible; }
+.portada__pie {
+  max-width: 15rem;
+  margin: -2.5rem -2rem 0 auto;
+  text-align: right;
+  rotate: -7deg;
+}
+
+/* Etiquetas de espécimen */
+.portada__tag { z-index: 3; }
+.portada__tag--1 { left: clamp(1rem, 4vw, 5rem); bottom: 9%; }
+.portada__tag--2 { left: clamp(14rem, 27vw, 30rem); bottom: 2.5%; }
+.portada__tag--3 { right: clamp(18rem, 36vw, 38rem); top: 12%; }
+
+/* Marquesina */
+.portada__marquesina {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 0 0.5rem;
+  color: var(--tinta);
+}
+
+/* ── Tableta ───────────────────────────────────────────────── */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .portada__wordmark { width: 88vw; }
+  .portada__lamina { width: 32vw; top: 4%; opacity: 0.9; }
+  .portada__sub { margin-left: 30%; }
+  .portada__tag--3 { right: 36vw; top: 9%; }
+}
+
+/* ── Móvil: una columna, en orden de lectura ───────────────── */
+@media (max-width: 760px) {
+  .portada__escena {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 5.75rem var(--gutter) 1rem;
+  }
+  .portada__cabeza { order: 1; }
+  .portada__rotulo { margin-left: 0; gap: 0.3em 0.7em; }
+  .portada__wordmark { width: 100%; margin-left: -1vw; }
+  .portada__sub { margin: 0.75rem 0 0; max-width: 21ch; font-size: 1.3rem; }
+
+  .portada__lamina { order: 2; position: relative; right: auto; top: auto; width: 64vw; margin: 0 4vw 0 auto; rotate: 6deg; }
+  .portada__pie { margin: -1.5rem -3vw 0 auto; max-width: 11.5rem; font-size: 0.8rem; }
+
+  .portada__tag { order: 3; position: relative; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; max-width: 12.5rem; min-width: 0; }
+  .portada__tag .especimen__titulo { font-size: 1.08rem; }
+  .portada__tag--1 { align-self: flex-start; margin: -15.5rem 0 0 0; }
+  .portada__tag--2 { align-self: flex-start; margin: 1.2rem 0 0 0.8rem; }
+  .portada__tag--3 { display: none; }
+
+  .portada__marquesina { padding-top: 4.5rem; }
+  .portada__marquesina .marquesina__grupo { font-size: 3.6rem; }
+}

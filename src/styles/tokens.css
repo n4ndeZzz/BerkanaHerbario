@@ -1,0 +1,69 @@
+/* ─────────────────────────────────────────────────────────────
+   Tokens de Berkana
+   Colores muestreados del PDF de la etiqueta y de las fotos
+   (ver PLAN.md §2 y §11). Lo que difiere del brief está anotado.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Tintas y papeles */
+  --tinta: #0e0d0b;            /* barras negras de la etiqueta */
+  --tinta-suave: #2b2925;      /* texto secundario (AA sobre papel salvia) */
+  --papel-salvia: #d2d0c3;     /* papel de la etiqueta (PDF renderizado); brief: #C8CABB */
+  --papel-salvia-sombra: #bfbdb2;
+  --marfil: #efe6d0;
+  --crema: #f3e9d2;            /* fondo de la carta de cócteles */
+  --latex: #f4f1e8;
+
+  /* Ámbar — líquido real (foto nevera #BD763F / #B86326) */
+  --ambar: #c47a34;            /* brief: #D98E2B */
+  --ambar-profundo: #8e4e17;   /* brief: #A85F14 */
+  --ambar-luz: #e9a957;        /* brief: #F0B85A */
+  --oro-viejo: #d19e45;        /* filete y barra de contacto de la etiqueta trasera */
+
+  /* Fondos de inmersión y toques */
+  --selva: #1f2a22;
+  --azul-tinta: #1b2a38;
+  --hoja-nueva: #8fa36a;
+  --lacre: #7a2e1f;
+
+  /* Tipografía */
+  /* Solo las fuentes de la etiqueta: Blosta (títulos en mayúsculas), Blosta Script (caligrafía)
+     y Aileron (entradas, cuerpo, pies y rótulos) */
+  --f-display: 'Blosta', 'Aileron', sans-serif;
+  --f-script: 'Blosta Script', cursive;
+  --f-titular: 'Aileron', system-ui, sans-serif;   /* entradas y frases destacadas (suele ir en cursiva) */
+  --f-cuerpo: 'Aileron', system-ui, sans-serif;
+  --f-pie: 'Aileron', system-ui, sans-serif;
+  --f-rotulo: 'Aileron', system-ui, sans-serif;
+
+  --t-micro: clamp(0.7rem, 0.66rem + 0.15vw, 0.78rem);
+  --t-pie: clamp(0.86rem, 0.8rem + 0.25vw, 1rem);
+  --t-cuerpo: clamp(1.06rem, 0.98rem + 0.35vw, 1.25rem);
+  --t-lead: clamp(1.3rem, 1.1rem + 0.9vw, 1.9rem);
+  --t-h3: clamp(1.6rem, 1.3rem + 1.4vw, 2.6rem);
+  --t-h2: clamp(2.4rem, 1.6rem + 3.6vw, 5.4rem);
+  --t-gigante: clamp(4rem, 2rem + 9vw, 11rem);
+
+  --tracking-rotulo: 0.22em;
+
+  /* Espaciado y medidas */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --medida: 62ch;
+  --radio: 2px;
+  --toque: 44px;
+
+  /* Movimiento */
+  --ease-papel: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-tinta: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Capas */
+  --z-textura: 1;
+  --z-contenido: 2;
+  --z-cabecera: 50;
+  --z-menu: 48; /* bajo la cabecera, para que el botón cierre el menú */
+  --z-preloader: 100;
+
+  /* Foco visible: anillo de tinta con halo ámbar */
+  --foco: 0 0 0 2px var(--latex), 0 0 0 4px var(--tinta), 0 0 0 7px color-mix(in srgb, var(--ambar) 55%, transparent);
+
+  color-scheme: light;
+}

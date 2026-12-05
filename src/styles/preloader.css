@@ -1,0 +1,29 @@
+/* Preloader «Herborizando…» + verificación de edad */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  perspective: 1400px;
+}
+.preloader__hoja {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(100%, 760px);
+  text-align: center;
+  transform-origin: 50% 50%;
+}
+.preloader__wordmark { width: min(86vw, 620px); color: var(--tinta); line-height: 0; }
+.preloader__wordmark svg { width: 100%; height: auto; overflow: visible; }
+.preloader__estado { margin: 0.5rem 0 0; color: var(--tinta-suave); }
+.preloader__contador { margin: 0; font-size: 1.6rem; font-style: italic; }
+.preloader__acciones { display: grid; justify-items: center; gap: 1.1rem; margin-top: 0.8rem; }
+.preloader__acciones[hidden] { display: none; }
+.preloader__pregunta { font-family: var(--f-titular); font-size: var(--t-lead); font-style: italic; line-height: 1.25; max-width: 30ch; margin: 0; }
+.preloader__botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+.preloader__botones[hidden] { display: none; }
+.preloader__aviso { color: var(--tinta-suave); margin: 0; }
+.preloader__rechazo { font-family: var(--f-titular); font-size: var(--t-lead); font-style: italic; max-width: 28ch; margin: 0; }

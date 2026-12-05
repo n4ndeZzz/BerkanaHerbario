@@ -1,0 +1,79 @@
+/* Tipografía: las fuentes de la etiqueta (Blosta + Aileron) */
+html {
+  font-family: var(--f-cuerpo);
+  font-size: 100%;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* Jerarquía de la etiqueta: títulos en Blosta (mayúsculas de display); la palabra destacada del
+   título, en Blosta Script, como el «Berkana» de la etiqueta; los nombres científicos en Aileron cursiva */
+h1, h2, h3, .titular {
+  font-family: var(--f-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding-bottom: 0.12em; /* aire para los rasgos de la caligrafía */
+}
+h2 { font-size: var(--t-h2); }
+h3 { font-size: var(--t-h3); }
+h1 em, h2 em, .titular em {
+  display: block; /* la frase caligráfica va en su propio renglón, como «Berkana» en la etiqueta */
+  font-family: var(--f-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1em;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+h3 { font-family: var(--f-cuerpo); font-weight: 400; letter-spacing: 0; line-height: 1.15; }
+h3 em { font-style: italic; font-weight: 300; }
+
+p { margin: 0 0 1em; max-width: var(--medida); }
+
+.lead { font-family: var(--f-titular); font-weight: 300; font-size: var(--t-lead); line-height: 1.35; font-style: italic; }
+
+/* Rótulo: como las barras de datos de la etiqueta */
+.rotulo {
+  font-family: var(--f-rotulo);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-rotulo);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* Pie de lámina: estilo libro de biología */
+.pie {
+  font-family: var(--f-pie);
+  font-size: var(--t-pie);
+  font-style: normal;
+  line-height: 1.35;
+  color: var(--tinta-suave);
+}
+.pie em, .pie i, .pie .fig { font-style: italic; } /* nombres científicos siempre en cursiva */
+
+/* Nombres científicos siempre en cursiva */
+.cientifico, em.cientifico { font-style: italic; }
+
+.numeral { font-family: var(--f-titular); font-variant-numeric: oldstyle-nums; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Líneas de split-text */
+.linea { display: block; overflow: clip; overflow-clip-margin: 0.2em; padding-bottom: 0.06em; }
+.linea > span { display: inline-block; will-change: transform; }
+/* tras dividir, cada palabra lleva su propio <em>: dentro del renglón vuelve a ser en línea */
+.linea em { display: inline; }

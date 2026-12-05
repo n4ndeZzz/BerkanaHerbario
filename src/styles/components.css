@@ -1,0 +1,287 @@
+/* ─────────────────────────────────────────────────────────────
+   Kit de lenguaje: cinta de herbario, etiqueta de espécimen,
+   botón píldora, marquesina, mancha de tinta
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Cinta de herbario ─────────────────────────────────────── */
+.cinta {
+  --cinta-rot: -3deg;
+  --cinta-color: rgb(246 238 214 / 0.78);
+  position: absolute;
+  width: var(--cinta-ancho, 120px);
+  height: var(--cinta-alto, 30px);
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.04), transparent 20%, transparent 80%, rgb(0 0 0 / 0.05)),
+    var(--cinta-color);
+  transform: rotate(var(--cinta-rot));
+  box-shadow: 0 1px 2px rgb(60 40 10 / 0.18);
+  mask: var(--dientes) center / 100% 100%;
+  -webkit-mask: var(--dientes) center / 100% 100%;
+  backdrop-filter: blur(0.4px);
+  pointer-events: none;
+  z-index: 3;
+}
+/* Bordes dentados laterales (máscara SVG en línea) */
+.cinta, .tachado::after {
+  --dientes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 0 L98 0 L100 2 L98 4 L100 6 L98 8 L100 10 L98 12 L100 14 L98 16 L100 18 L98 20 L2 20 L0 18 L2 16 L0 14 L2 12 L0 10 L2 8 L0 6 L2 4 L0 2 Z'/%3E%3C/svg%3E");
+}
+
+/* Cinta que tacha/resalta una palabra (equivalente a la cinta roja de la referencia) */
+.tachado {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.tachado::after {
+  content: '';
+  position: absolute;
+  left: -0.12em; right: -0.12em;
+  top: 50%;
+  height: 0.5em;
+  translate: 0 -45%;
+  rotate: -2deg;
+  background: color-mix(in srgb, var(--lacre) 88%, transparent);
+  mask: var(--dientes) center / 100% 100%;
+  -webkit-mask: var(--dientes) center / 100% 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--tachado-progreso, 1));
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+
+/* ── Etiqueta de espécimen (con cordel) ────────────────────── */
+.especimen {
+  --rot: -4deg;
+  position: absolute;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 9.5rem;
+  max-width: 15rem;
+  padding: 0.75rem 1rem 0.8rem 1.6rem;
+  background: var(--marfil);
+  color: var(--tinta);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 6px 14px -6px rgb(40 26 10 / 0.35);
+  clip-path: polygon(0.9rem 0, 100% 0, 100% 100%, 0.9rem 100%, 0 50%);
+  transform-origin: 0.55rem 50%;
+  rotate: var(--rot);
+  transition: rotate 0.6s var(--ease-papel);
+}
+.especimen::before { /* ojal */
+  content: '';
+  position: absolute;
+  left: 0.45rem; top: 50%;
+  width: 0.42rem; height: 0.42rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--papel-salvia-sombra);
+  box-shadow: inset 0 0 0 1.5px var(--oro-viejo);
+}
+.especimen__cordel { /* cordel que sale del ojal */
+  position: absolute;
+  right: calc(100% - 0.66rem);
+  top: 50%;
+  width: var(--cordel, 70px);
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #6b5737 0 3px, #8d7550 3px 6px);
+  transform-origin: right center;
+  rotate: var(--cordel-rot, 18deg);
+  pointer-events: none;
+}
+.especimen__titulo { font-family: var(--f-titular); font-size: 1.22rem; font-style: italic; line-height: 1.1; }
+.especimen__detalle { font-family: var(--f-rotulo); font-size: var(--t-micro); letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-suave); }
+@media (hover: hover) {
+  .especimen:hover { animation: balanceo 1.6s var(--ease-papel); }
+}
+@keyframes balanceo {
+  0% { rotate: var(--rot); }
+  20% { rotate: calc(var(--rot) + 7deg); }
+  45% { rotate: calc(var(--rot) - 4deg); }
+  70% { rotate: calc(var(--rot) + 2deg); }
+  100% { rotate: var(--rot); }
+}
+
+/* ── Botón píldora con disco de ícono ──────────────────────── */
+.pildora {
+  --disco: 2.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: var(--toque);
+  padding: 0.3rem 0.35rem 0.3rem 1.3rem;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--latex);
+  font-family: var(--f-rotulo);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.35s, color 0.35s;
+}
+.pildora__disco {
+  display: grid;
+  place-items: center;
+  width: var(--disco);
+  height: var(--disco);
+  border-radius: 50%;
+  background: var(--ambar);
+  color: var(--tinta);
+  transition: transform 0.6s var(--ease-papel), background-color 0.35s;
+}
+.pildora__disco svg { width: 58%; height: 58%; }
+.pildora:hover .pildora__disco, .pildora:focus-visible .pildora__disco { transform: rotate(200deg) scale(1.14); background: var(--ambar-luz); }
+.pildora--clara { background: var(--marfil); color: var(--tinta); box-shadow: inset 0 0 0 1px rgb(14 13 11 / 0.35); }
+.pildora--clara .pildora__disco { background: var(--tinta); color: var(--marfil); }
+.pildora--fantasma { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+
+/* ── Marquesina inclinada ──────────────────────────────────── */
+.marquesina {
+  --inclinacion: -6deg;
+  position: relative;
+  width: 120vw;
+  margin-left: -10vw;
+  rotate: var(--inclinacion);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.marquesina__pista { display: flex; width: max-content; will-change: transform; }
+.marquesina__grupo {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-right: 0.35em;
+  font-family: var(--f-display);
+  font-size: var(--t-gigante);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.marquesina__grupo .sep { font-size: 0.5em; opacity: 0.6; }
+.marquesina__grupo em { font-family: var(--f-script); font-style: normal; text-transform: none; font-weight: 400; font-size: 0.9em; }
+
+/* ── Mancha de tinta con monograma ─────────────────────────── */
+.mancha {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--mancha-tam, 64px);
+  height: var(--mancha-tam, 64px);
+  color: var(--latex);
+}
+.mancha__forma { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mancha__forma path { fill: var(--tinta); }
+.mancha__b { position: relative; width: 70%; color: var(--marfil); }
+
+/* ── Íconos de línea ───────────────────────────────────────── */
+.icono { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Cabecera fija ─────────────────────────────────────────── */
+.cabecera {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-cabecera);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem var(--gutter);
+  pointer-events: none;
+}
+.cabecera > * { pointer-events: auto; }
+.cabecera__inicio { display: block; border-radius: 50%; }
+.boton-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: var(--toque);
+  padding: 0 0.35rem 0 1rem;
+  border-radius: 999px;
+  background: var(--marfil);
+  box-shadow: inset 0 0 0 1px rgb(14 13 11 / 0.3), 0 6px 18px -10px rgb(40 26 10 / 0.6);
+}
+.boton-menu__lineas { position: relative; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--tinta); }
+.boton-menu__lineas i { position: absolute; width: 0.95rem; height: 1.5px; background: var(--marfil); transition: transform 0.4s var(--ease-papel); }
+.boton-menu__lineas i:first-child { transform: translateY(-3px); }
+.boton-menu__lineas i:last-child { transform: translateY(3px); }
+[aria-expanded='true'] .boton-menu__lineas i:first-child { transform: rotate(45deg); }
+[aria-expanded='true'] .boton-menu__lineas i:last-child { transform: rotate(-45deg); }
+
+/* ── Menú: pliego que se despliega con etiquetas colgando ─── */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: none;
+}
+.menu.abierto, .menu.cerrando { display: block; }
+.menu__velo { position: absolute; inset: 0; background: rgb(14 13 11 / 0.45); }
+.menu__pliego {
+  position: absolute;
+  inset: 0 0 auto 0;
+  max-height: 100svh;
+  overflow-y: auto;
+  padding: 5.5rem var(--gutter) 2.5rem;
+  transform-origin: top center;
+  box-shadow: 0 30px 60px -30px rgb(14 13 11 / 0.7);
+}
+.menu__titulo { margin-bottom: 1.6rem; }
+.menu__lista {
+  list-style: none;
+  margin: 0;
+  padding: 1.4rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 2.2rem 1.4rem;
+  position: relative;
+}
+.menu__lista::before { /* cordel horizontal del que cuelgan */
+  content: '';
+  position: absolute;
+  top: 0; left: -2%; right: -2%;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #6b5737 0 4px, #8d7550 4px 8px);
+}
+.menu__item { position: relative; transform-origin: top center; }
+.menu__item::before { /* hilo vertical */
+  content: '';
+  position: absolute;
+  left: 1.4rem;
+  top: -1.4rem;
+  width: 1px;
+  height: 1.4rem;
+  background: #7a6544;
+}
+.menu__enlace {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  min-height: var(--toque);
+  padding: 0.75rem 1rem;
+  background: var(--marfil);
+  text-decoration: none;
+  box-shadow: 0 6px 14px -8px rgb(40 26 10 / 0.5);
+  transition: background-color 0.3s, transform 0.4s var(--ease-papel);
+}
+.menu__enlace:hover { background: var(--crema); transform: rotate(-1.5deg); }
+.menu__enlace .numeral { font-size: 1.3rem; color: var(--ambar-profundo); min-width: 2.4ch; }
+.menu__enlace .menu__texto { font-family: var(--f-titular); font-size: 1.35rem; font-style: italic; line-height: 1.15; }
+.menu__pie { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+
+/* ── Láminas grabadas (kit src/illustrations/grabado.ts) ─────── */
+.gr-contorno, .gr-linea, .gr-fina, .gr-vapor { fill: none; stroke: var(--trazo, var(--tinta)); stroke-linecap: round; stroke-linejoin: round; }
+.gr-contorno { stroke-width: 1.9; }
+.gr-linea { stroke-width: 1.3; }
+.gr-linea--fina { stroke-width: 1; }
+.gr-fina { stroke-width: 0.7; }
+.gr-vapor { stroke-width: 0.8; opacity: 0.7; }
+.gr-trama { fill: none; stroke: var(--trazo, var(--tinta)); stroke-width: 0.6; opacity: 0.55; }
+.gr-trama--fina { opacity: 0.4; }
+.gr-trama--liquido { opacity: 0.32; }
+.gr-punteado { fill: none; stroke: var(--trazo, var(--tinta)); stroke-width: 0.9; stroke-linecap: round; }
+.gr-texto { font-family: var(--f-pie); font-style: italic; font-weight: 300; font-size: 18px; fill: var(--trazo, var(--tinta)); }
+.gr-llamada circle { fill: var(--trazo, var(--tinta)); }
+.gr-llamada path { stroke: var(--trazo, var(--tinta)); }

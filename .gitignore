@@ -1,0 +1,16 @@
+# Documento de trabajo (no versionado por decisión del dueño)
+BRIEF_SITIO_BERKANA.md
+
+# Dependencias y builds
+node_modules/
+dist/
+
+# Herramientas locales (navegadores de Playwright, cachés)
+.cache/
+capturas/
+test-results/
+playwright-report/
+
+# Sistema
+.DS_Store
+Thumbs.db

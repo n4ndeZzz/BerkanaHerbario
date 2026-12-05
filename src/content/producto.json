@@ -1,0 +1,43 @@
+{
+  "nombre": "Berkana",
+  "descriptor": "Hidromiel del Neotrópico",
+  "categoria": "Semiseca",
+  "categoriaVerificacion": "Estado «semi» certificado por un maestro cervecero y un enólogo mediante mediciones y pruebas.",
+  "abv": 12,
+  "abvVerificacion": "Medido por la marca (diciembre de 2026): 12 %.",
+  "volumenMl": 750,
+  "lote": "26/11/2026",
+  "origen": "Barbosa, Antioquia",
+  "origenCorto": "Barbosa, Ant",
+  "contenido": "Miel",
+  "miel": "Miel de Hevea brasiliensis, Tarazá (Bajo Cauca antioqueño)",
+  "maceracion": [
+    "uchuva",
+    "fresa",
+    "cereza",
+    "canela"
+  ],
+  "contacto": [
+    {
+      "etiqueta": "319 703 07 23",
+      "e164": "+573197030723"
+    },
+    {
+      "etiqueta": "321 813 45 47",
+      "e164": "+573218134547",
+      "principal": true
+    }
+  ],
+  "botella": {
+    "nota": "Medidas ESTIMADAS a partir de fotos (no hay medidas reales). TODO(confirmar).",
+    "alturaMm": 336,
+    "diametroMm": 74,
+    "vidrio": "flint transparente",
+    "cierre": "Corcho B.30 (tapón sintético 29×12/20) con cápsula termoencogible negra, cuadrito dorado y tope dorado",
+    "etiquetaMm": {
+      "ancho": 75,
+      "alto": 120,
+      "baseDesdeFondo": 60
+    }
+  }
+}

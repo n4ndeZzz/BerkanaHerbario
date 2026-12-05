@@ -1,0 +1,122 @@
+/* Capítulo VIII — Historia de la hidromiel (línea de tiempo horizontal) */
+.historia { position: relative; height: 100svh; padding: 0; overflow: hidden; }
+
+.historia__marquesina {
+  position: absolute;
+  left: -5vw; right: -5vw;
+  bottom: 6svh;
+  font-size: clamp(4rem, 2rem + 8vw, 10rem);
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.historia__riel {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  width: max-content;
+  padding-left: var(--gutter);
+  will-change: transform;
+}
+.historia__cordel {
+  position: absolute;
+  left: calc(var(--gutter) + min(32rem, 80vw) + 1rem); right: 0;
+  top: 15svh;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #6b5737 0 5px, #8d7550 5px 10px);
+  box-shadow: 0 2px 2px rgb(40 26 10 / 0.2);
+}
+
+.historia__intro {
+  flex: none;
+  align-self: center;
+  width: min(32rem, 80vw);
+  margin-right: clamp(2rem, 5vw, 5rem);
+  display: grid;
+  gap: 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+.historia__rotulo { color: var(--ambar-profundo); }
+.historia__titulo { font-size: var(--t-h2); }
+.historia__entrada { font-size: var(--t-lead); line-height: 1.3; margin: 0; }
+
+.historia__hitos { display: flex; gap: clamp(1.5rem, 3vw, 3rem); list-style: none; margin: 0; padding: 0; }
+.hito {
+  --balanceo: 0deg;
+  position: relative;
+  flex: none;
+  width: min(22rem, 78vw);
+  padding-top: calc(15svh + var(--cuelga));
+  transform-origin: 50% 15svh;
+  rotate: calc(var(--giro) + var(--balanceo));
+}
+.hito__hilo {
+  position: absolute;
+  left: 50%; top: 15svh;
+  width: 1px; height: calc(var(--cuelga) + 0.6rem);
+  background: #6b5737;
+}
+.hito__etiqueta {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.6rem 1.4rem 1.2rem;
+  background: var(--marfil);
+  /* etiqueta de herbario impresa: filete fino interior, sombra corta de papel colgado */
+  box-shadow: inset 0 0 0 7px var(--marfil), inset 0 0 0 8px rgb(14 13 11 / 0.32), 0 10px 18px -12px rgb(40 26 10 / 0.5);
+  clip-path: polygon(0 1.1rem, 1.1rem 0, calc(100% - 1.1rem) 0, 100% 1.1rem, 100% 100%, 0 100%);
+}
+.hito__ojal {
+  position: absolute;
+  left: 50%; top: 0.55rem;
+  width: 0.7rem; height: 0.7rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--papel-salvia-sombra);
+  box-shadow: inset 0 0 0 2px var(--oro-viejo);
+}
+.hito__fecha { margin: 0.4rem 0 0; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); font-style: italic; color: var(--ambar-profundo); line-height: 1; }
+.hito__lugar { margin: 0; }
+.hito__vineta { margin: 0.2rem auto 0.1rem; width: min(100%, 15rem); }
+.hito__vineta svg { display: block; width: 100%; height: auto; }
+.hito h3 { font-size: 1.5rem; font-weight: 500; margin: 0; line-height: 1.1; }
+.hito__texto { margin: 0; font-size: 1rem; line-height: 1.45; }
+.hito__fuente { margin: 0.4rem 0 0; padding-top: 0.45rem; border-top: 1px solid rgb(14 13 11 / 0.18); font-size: 0.82rem; opacity: 0.85; }
+
+/* El hito nórdico: una sola etiqueta, sobria (guiño de la marca) */
+.hito[data-hito="kvasir"] .hito__etiqueta { background: color-mix(in srgb, var(--marfil) 88%, var(--papel-salvia)); }
+
+.historia__cierre {
+  flex: none;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  width: min(30rem, 80vw);
+  padding: 0 clamp(3rem, 8vw, 8rem);
+  text-align: center;
+}
+.historia__frase { font-family: var(--f-titular); font-style: italic; font-size: var(--t-h3); line-height: 1.15; margin: 0; }
+
+/* Lectura lineal */
+.historia--lineal { height: auto; overflow: visible; padding: clamp(4rem, 9vh, 7rem) var(--gutter); }
+.historia--lineal .historia__riel { display: grid; width: auto; height: auto; padding: 0; max-width: 1100px; margin: 0 auto; gap: 2rem; }
+.historia--lineal .historia__cordel, .historia--lineal .historia__marquesina { display: none; }
+.historia--lineal .historia__intro { width: auto; margin: 0; background: none; }
+.historia--lineal .historia__hitos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.historia--lineal .hito { width: auto; padding-top: 0; rotate: none; }
+.historia--lineal .hito__hilo { display: none; }
+.historia--lineal .historia__cierre { width: auto; padding: 2rem 0; }
+
+@media (max-width: 860px) {
+  .historia__cordel { top: 16svh; left: calc(var(--gutter) + 84vw + 1rem); }
+  .hito { padding-top: calc(16svh + var(--cuelga) * 0.5); transform-origin: 50% 16svh; width: 80vw; }
+  .hito__hilo { top: 16svh; height: calc(var(--cuelga) * 0.5 + 0.6rem); }
+  .hito__etiqueta { padding: 1.4rem 1.1rem 1rem; }
+  .hito__vineta { width: 12.5rem; margin: 0.2rem auto; }
+  .hito h3 { font-size: 1.3rem; }
+  .hito__texto { font-size: 0.95rem; line-height: 1.38; }
+  .historia__intro { width: 84vw; }
+}
